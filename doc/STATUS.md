@@ -4,21 +4,20 @@ Hand-off between sessions, which run on more than one computer. **Read this befo
 
 The repository is the only thing that travels. Conversation history, Claude Code memory and `.claude/settings.local.json` stay on the machine where they were made, so anything a future session needs has to be written down here.
 
-Last updated: 2026-12-04 · branch `qt6`, forked from `master` at `0d9540f`.
+Last updated: 2026-12-04 · the Qt5→Qt6 port merged into `master` via PR #1 (squash commit `c69c04b`). `qt6` still exists as a branch but all its work is now on `master`.
 
 ## Where the work is
 
-Porting EMU65 from Qt5 to Qt6 — **all §5 steps complete**. Both qmake and CMake build clean on Qt 6.12.0 / GCC 16 with zero warnings (`-Wall -Wextra`). qmllint 6.12 reports zero warnings. A 5-second offscreen run produces no stderr output.
+Porting EMU65 from Qt5 to Qt6 is **done and merged**. Both qmake and CMake build clean on Qt 6.12.0 / GCC 16 with zero warnings (`-Wall -Wextra`). qmllint 6.12 reports zero warnings. A 5-second offscreen run produces no stderr output.
 
 The application is now fully Qt6 and C++17: Marat Fayzullin's M6502 core is clean for Clang; all C++ types are registered as QML singletons via `QML_SINGLETON`; the QML module is embedded as a resource and type-checked by qmllint.
 
 ## Next step
 
-The porting plan (§5) is fully done. Remaining open items listed in the analysis document:
+The porting plan (§5) is fully done and merged. New work should branch from `master`, not `qt6`. Remaining open items listed in the analysis document:
 
 - **E11** (deferred): resource paths are still CWD-relative and `ImageContents()` is unchecked in the `IOComponent` constructor.
 - **PIA direction registers** (deferred, §4.4): `CRA`/`CRB` bit 2 not modelled.
-- Open a Pull Request to merge `qt6` into `master`.
 
 ## Deferred on purpose
 
