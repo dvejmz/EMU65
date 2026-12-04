@@ -2,6 +2,7 @@
 #define KEYBOARDQTPROXY_H
 
 #include <QObject>
+#include <qqml.h>
 #include "../iocomponents/keyboard.h"
 #include "uiproxy.h"
 #include "uiproxycollection.h"
@@ -14,20 +15,27 @@
 class KeyboardProxy : public QObject, public UiProxy
 {
     Q_OBJECT
+    QML_SINGLETON
+    QML_NAMED_ELEMENT(Keyboard)
+    QML_UNCREATABLE("Created by C++")
     Q_PROPERTY (char pressedKey
                 READ GetPressedKey
                 WRITE SetPressedKey)
 public:
-    explicit KeyboardProxy(Keyboard *keyboard, QObject *parent = 0);
-    virtual ~KeyboardProxy();
-    virtual void RegisterProxy();
+    explicit KeyboardProxy(Keyboard *keyboard, QObject *parent = nullptr);
+    ~KeyboardProxy() override;
+    void RegisterProxy() override;
     char GetPressedKey() const;
     void SetPressedKey(char key);
+    Keyboard* GetKeyboard() const;
 public slots:
 signals:
+    // Emitted from SetPressedKey (GUI thread); connected to Aim65Proxy::deliverKey
+    // (worker thread) via auto/queued connection.
+    void keyPressed(char key);
 private:
     char m_pressedKey;
-    std::shared_ptr<Keyboard> m_keyboard;
+    Keyboard* m_keyboard;
 };
 
 #endif /* KEYBOARDQTPROXY_H */

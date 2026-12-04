@@ -1,0 +1,16 @@
+<RCC>
+    <!-- QML files for the EMU65 module (prefix matches /qt/qml/<URI>/ convention) -->
+    <qresource prefix="/qt/qml/EMU65">
+        <file alias="Main.qml">EMU65/Main.qml</file>
+        <file alias="DebugWindow.qml">EMU65/DebugWindow.qml</file>
+        <file alias="qmldir">EMU65/qmldir</file>
+    </qresource>
+    <!-- Images: ../../res/img/ from qrc:/qt/qml/EMU65/ resolves to qrc:/qt/res/img/ -->
+    <qresource prefix="/qt/res/img">
+        <file alias="top-section.png">../res/img/top-section.png</file>
+        <file alias="bottom-section.png">../res/img/bottom-section.png</file>
+        <file alias="button-image.png">../res/img/button-image.png</file>
+        <file alias="switch-image.png">../res/img/switch-image.png</file>
+        <file alias="rockwell-brand.png">../res/img/rockwell-brand.png</file>
+    </qresource>
+</RCC>

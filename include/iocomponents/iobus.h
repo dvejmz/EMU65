@@ -10,6 +10,7 @@
 
 #include <vector>
 #include <memory>
+#include <array>
 #include "../globals.h"
 
 // These forward declarations must exist to avoid circular dependencies amongst the components involved.
@@ -46,7 +47,7 @@ class IOBus
     /**
      * Gets the IOChannel from the attached set whose address range corresponds to the address provided.
      * @param address Specifies an address which identifies the address space of an attached IOChannel.
-     * @return The corresponding IOChannel to the address.
+     * @return The corresponding IOChannel, or nullptr if the address is unmapped.
      */
     IOChannel* GetIOChannel(word address) const;
 
@@ -88,6 +89,32 @@ private:
      * List of IOChannels attached to the singleton.
      */
     std::vector<std::shared_ptr<IOChannel>> m_attachedIOChannels;
+
+    /**
+     * Rebuilds m_channelLut from the attached channels. Cheap and done at most
+     * once per topology change, off the CPU hot path.
+     */
+    void RebuildLut() const;
+
+    /**
+     * Ensures m_channelLut reflects the current set of attached channels,
+     * rebuilding it lazily when the topology has changed.
+     */
+    void EnsureLut() const;
+
+    /**
+     * Full 64 KiB address → channel lookup table, giving O(1) decode on every
+     * CPU access (replaces the former linear scan with a shared_ptr copy per
+     * channel). Unmapped addresses map to nullptr. Mutable because it is a
+     * cache rebuilt lazily from const read paths.
+     */
+    mutable std::array<IOChannel*, 0x10000> m_channelLut;
+
+    /**
+     * Set whenever a channel is attached or detached, so the lookup table is
+     * rebuilt on the next access.
+     */
+    mutable bool m_lutDirty = true;
 
     /**
      * Pointer to the singleton instance.

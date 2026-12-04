@@ -87,15 +87,17 @@ byte IOComponent::GetRegisterValue(word address)
 
 void IOComponent::SetRegister(word address, byte value)
 {
-    // TODO -- Input verification.
-    // if (this->IsGoodValue(value))
-    this->m_registers[address] = value;
-    this->UpdateDebugStatus(address);
+    m_registers[address] = value;
+#ifdef EMU65_DEBUG
+    UpdateDebugStatus(address);
+#endif
 }
 
-void IOComponent::UpdateDebugStatus(word address)
+void IOComponent::UpdateDebugStatus([[maybe_unused]] word address)
 {
+#ifdef EMU65_DEBUG
     AimInspector::GetInstance()->UpdateComponentStatus(this->DumpMemory(address));
+#endif
 }
 
 std::string IOComponent::DumpMemory()
@@ -103,12 +105,12 @@ std::string IOComponent::DumpMemory()
     std::string memoryDump = "";
     char S[128];
 
-    sprintf(S, "\n");
+    snprintf(S, sizeof(S), "\n");
     memoryDump += S;
     for(auto kvp : this->m_registers)
     {
-        sprintf(S, "%04X: %02X | %c\n",std::get<0>(kvp), std::get<1>(kvp), isprint(static_cast<int>(std::get<1>(kvp)))? static_cast<int>(std::get<1>(kvp)):'.');
-      memoryDump += S;
+        snprintf(S, sizeof(S), "%04X: %02X | %c\n",std::get<0>(kvp), std::get<1>(kvp), isprint(static_cast<int>(std::get<1>(kvp)))? static_cast<int>(std::get<1>(kvp)):'.');
+        memoryDump += S;
     }
 
     return memoryDump;
@@ -120,14 +122,14 @@ std::string IOComponent::DumpMemory(word address)
     const int range = 16;
     char S[128];
 
-    sprintf(S, "\n");
+    snprintf(S, sizeof(S), "\n");
     memoryDump += S;
     for(int i = (address - range >= this->GetAddressRange()[0] ? address - range : address);
         i <= (address + range) && i <= this->GetAddressRange()[this->GetAddressRange().size() - 1];
         ++i)
     {
-        sprintf(S, "%04X: %02X | %c\n",i, this->m_registers[i], isprint(static_cast<int>(this->m_registers[i]))? static_cast<int>(this->m_registers[i]):'.');
-      memoryDump += S;
+        snprintf(S, sizeof(S), "%04X: %02X | %c\n",i, this->m_registers[i], isprint(static_cast<int>(this->m_registers[i]))? static_cast<int>(this->m_registers[i]):'.');
+        memoryDump += S;
     }
 
     return memoryDump;
@@ -141,7 +143,7 @@ void IOComponent::Clear()
     }
 }
 
-void IOComponent::RemoveRegister(word address)
+void IOComponent::RemoveRegister([[maybe_unused]] word address)
 {
     /*this->m_addressRange.erase(address);
     this->m_registers.erase(address);*/

@@ -1,0 +1,4 @@
+module EMU65
+Main 1.0 Main.qml
+DebugWindow 1.0 DebugWindow.qml
+depends QtQuick

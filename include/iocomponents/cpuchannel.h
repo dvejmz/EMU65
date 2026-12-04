@@ -14,11 +14,11 @@ class CpuChannel : public Channel
      * @param bus IOBus to which the CpuChannel will be attached.
      * @see Channel
      */
-    CpuChannel(IOBus *bus);
+    explicit CpuChannel(IOBus *bus);
     /**
      * @see ~Channel
      */
-    virtual ~CpuChannel();
+    ~CpuChannel() override;
     /**
      * Reads the state of the IRQ line in IOBus.
      * @return True if it is high (pending IRQ) and false if it is low (no IRQ).
@@ -28,11 +28,11 @@ class CpuChannel : public Channel
      * @brief Write
      * @see Channel::Write(word,byte)
      */
-    virtual void Write(word address, byte value) const;
+    void Write(word address, byte value) const override;
     /**
      * @see Channel::Read(word)
      */
-    virtual byte Read(word address);
+    byte Read(word address) override;
  private:
     DISALLOW_COPY_AND_ASSIGN(CpuChannel);
 };

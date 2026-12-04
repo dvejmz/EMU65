@@ -10,9 +10,9 @@ public:
     Printer();
     Printer(const byte *registers, const word minAddress, const word maxAddress);
     Printer(const word minAddress, const word maxAddress);
-    byte GetRegisterValue(const word address);
+    byte GetRegisterValue(const word address) override;
     void PrintBuffer() const;
-    void UpdateDebugStatus(word address);
+    void UpdateDebugStatus(word address) override;
 private:
     // 0xA800 is a special address. It contains a byte indicating many parameters.
     // One of them is PB3, the bit which indicates the state of the KB/TTY switch. KB = 1. TTY = 0.

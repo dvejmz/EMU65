@@ -1,0 +1,34 @@
+# Qt Creator / IDE
+.claude/settings.local.json*
+*.pro.user*
+.qmake.stash
+
+# qmake-generated Makefiles and build tree
+Makefile
+Makefile.Debug
+Makefile.Release
+object_script.*
+build/
+debug/
+
+# Binaries and debug symbols
+*.exe
+*.pdb
+*.ilk
+
+# Logs and scratch binaries
+leddbglog.txt
+dbgoutput.txt
+somefile.BIN
+
+# Generated Doxygen output
+doc/html/
+
+# CMake build trees
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+*.cmake
+!CMakeLists.txt

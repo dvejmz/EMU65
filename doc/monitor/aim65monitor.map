@@ -1,0 +1,154 @@
+Modules list:
+-------------
+aim65monitor.o:
+    CODE              Offs=000000  Size=001FFA  Align=00001  Fill=0000
+    RODATA            Offs=000000  Size=000000  Align=00001  Fill=0000
+    BSS               Offs=000000  Size=000000  Align=00001  Fill=0000
+    DATA              Offs=000000  Size=000000  Align=00001  Fill=0000
+    ZEROPAGE          Offs=000000  Size=000020  Align=00001  Fill=0000
+    NULL              Offs=000000  Size=000000  Align=00001  Fill=0000
+    IO                Offs=000000  Size=0000B1  Align=00001  Fill=0000
+    STACK             Offs=000000  Size=000046  Align=00001  Fill=0000
+    VECTORS           Offs=000000  Size=000006  Align=00001  Fill=0000
+
+
+Segment list:
+-------------
+Name                   Start     End    Size  Align
+----------------------------------------------------
+BSS                   000000  000000  000000  00001
+DATA                  000000  000000  000000  00001
+NULL                  000000  000000  000000  00001
+RODATA                000000  000000  000000  00001
+ZEROPAGE              000000  00001F  000020  00001
+STACK                 000100  000145  000046  00001
+IO                    00A000  00A0B0  0000B1  00001
+CODE                  00E000  00FFF9  001FFA  00001
+VECTORS               00FFFA  00FFFF  000006  00001
+
+
+Exports list by name:
+---------------------
+BLANK                     00E83E  LA    BLANK2                    00E83B  LA    
+CLR                       00EB44  LA    COMIN                     00E1A1  LA    
+CRCK                      00EA24  LA    CRLF                      00E9F0  LA    
+CRLOW                     00EA13  LA    CUREAD                    00FE83  LA    
+DISASM                    00F46C  LA    DU11                      00E50A  LA    
+DUMPTA                    00E56F  LA    EQUAL                     00E7D8  LA    
+FROM                      00E7A3  LA    GETTAP                    00EE29  LA    
+HEX                       00EA7D  LA    INALL                     00E993  LA    
+INLOW                     00E8F8  LA    LL                        00E8FE  LA    
+LOADTA                    00E32F  LA    NAME                      00A42E  LA    
+NOUT                      00EA51  LA    NUMA                      00EA46  LA    
+OUTALL                    00E9BC  LA    OUTCK1                    00E53B  LA    
+OUTDIS                    00EF05  LA    OUTDP                     00EEFC  LA    
+OUTDP1                    00EF02  LA    OUTLOW                    00E901  LA    
+OUTPRI                    00F000  LA    OUTPUT                    00E97A  LA    
+OUTTAP                    00F24A  LA    PACK                      00EA84  LA    
+PHXY                      00EB9E  LA    PLXY                      00EBAC  LA    
+PSL1                      00E837  LA    QM                        00E7D4  LA    
+RBYTE                     00E3FD  LA    RCHEK                     00E907  LA    
+RDRUB                     00E95F  LA    READ                      00E93C  LA    
+RED1                      00FE96  LA    REDOUT                    00E973  LA    
+SEMI                      00E9BA  LA    TAISET                    00EDEA  LA    
+TAOSET                    00F21D  LA    TIBY1                     00ED53  LA    
+TIBYTE                    00ED3B  LA    TO                        00E7A7  LA    
+TOBYTE                    00F18B  LA    TOGTA1                    00E6BD  LA    
+TOGTA2                    00E6CB  LA    TOPNO                     00F8BC  LA    
+VECTS                     00FFFA  LA    WHEREI                    00E848  LA    
+WHEREO                    00E871  LA    WRAX                      00EA42  LA    
+
+
+
+Exports list by value:
+----------------------
+NAME                      00A42E  LA    COMIN                     00E1A1  LA    
+LOADTA                    00E32F  LA    RBYTE                     00E3FD  LA    
+DU11                      00E50A  LA    OUTCK1                    00E53B  LA    
+DUMPTA                    00E56F  LA    TOGTA1                    00E6BD  LA    
+TOGTA2                    00E6CB  LA    FROM                      00E7A3  LA    
+TO                        00E7A7  LA    QM                        00E7D4  LA    
+EQUAL                     00E7D8  LA    PSL1                      00E837  LA    
+BLANK2                    00E83B  LA    BLANK                     00E83E  LA    
+WHEREI                    00E848  LA    WHEREO                    00E871  LA    
+INLOW                     00E8F8  LA    LL                        00E8FE  LA    
+OUTLOW                    00E901  LA    RCHEK                     00E907  LA    
+READ                      00E93C  LA    RDRUB                     00E95F  LA    
+REDOUT                    00E973  LA    OUTPUT                    00E97A  LA    
+INALL                     00E993  LA    SEMI                      00E9BA  LA    
+OUTALL                    00E9BC  LA    CRLF                      00E9F0  LA    
+CRLOW                     00EA13  LA    CRCK                      00EA24  LA    
+WRAX                      00EA42  LA    NUMA                      00EA46  LA    
+NOUT                      00EA51  LA    HEX                       00EA7D  LA    
+PACK                      00EA84  LA    CLR                       00EB44  LA    
+PHXY                      00EB9E  LA    PLXY                      00EBAC  LA    
+TIBYTE                    00ED3B  LA    TIBY1                     00ED53  LA    
+TAISET                    00EDEA  LA    GETTAP                    00EE29  LA    
+OUTDP                     00EEFC  LA    OUTDP1                    00EF02  LA    
+OUTDIS                    00EF05  LA    OUTPRI                    00F000  LA    
+TOBYTE                    00F18B  LA    TAOSET                    00F21D  LA    
+OUTTAP                    00F24A  LA    DISASM                    00F46C  LA    
+TOPNO                     00F8BC  LA    CUREAD                    00FE83  LA    
+RED1                      00FE96  LA    VECTS                     00FFFA  LA    
+
+
+
+Imports list:
+-------------
+BLANK (aim65monitor.o):
+BLANK2 (aim65monitor.o):
+CLR (aim65monitor.o):
+COMIN (aim65monitor.o):
+CRCK (aim65monitor.o):
+CRLF (aim65monitor.o):
+CRLOW (aim65monitor.o):
+CUREAD (aim65monitor.o):
+DISASM (aim65monitor.o):
+DU11 (aim65monitor.o):
+DUMPTA (aim65monitor.o):
+EQUAL (aim65monitor.o):
+FROM (aim65monitor.o):
+GETTAP (aim65monitor.o):
+HEX (aim65monitor.o):
+INALL (aim65monitor.o):
+INLOW (aim65monitor.o):
+LL (aim65monitor.o):
+LOADTA (aim65monitor.o):
+NAME (aim65monitor.o):
+NOUT (aim65monitor.o):
+NUMA (aim65monitor.o):
+OUTALL (aim65monitor.o):
+OUTCK1 (aim65monitor.o):
+OUTDIS (aim65monitor.o):
+OUTDP (aim65monitor.o):
+OUTDP1 (aim65monitor.o):
+OUTLOW (aim65monitor.o):
+OUTPRI (aim65monitor.o):
+OUTPUT (aim65monitor.o):
+OUTTAP (aim65monitor.o):
+PACK (aim65monitor.o):
+PHXY (aim65monitor.o):
+PLXY (aim65monitor.o):
+PSL1 (aim65monitor.o):
+QM (aim65monitor.o):
+RBYTE (aim65monitor.o):
+RCHEK (aim65monitor.o):
+RDRUB (aim65monitor.o):
+READ (aim65monitor.o):
+RED1 (aim65monitor.o):
+REDOUT (aim65monitor.o):
+SEMI (aim65monitor.o):
+TAISET (aim65monitor.o):
+TAOSET (aim65monitor.o):
+TIBY1 (aim65monitor.o):
+TIBYTE (aim65monitor.o):
+TO (aim65monitor.o):
+TOBYTE (aim65monitor.o):
+TOGTA1 (aim65monitor.o):
+TOGTA2 (aim65monitor.o):
+TOPNO (aim65monitor.o):
+VECTS (aim65monitor.o):
+WHEREI (aim65monitor.o):
+WHEREO (aim65monitor.o):
+WRAX (aim65monitor.o):
+

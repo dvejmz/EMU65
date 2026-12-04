@@ -15,7 +15,7 @@ class ImageLoader
 {
  public:
     ImageLoader();
-    ImageLoader(const std::string &filePath);
+    explicit ImageLoader(const std::string &filePath);
     ~ImageLoader();
     byte* ImageContents();
  private:

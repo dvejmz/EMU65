@@ -19,7 +19,7 @@ class IOChannel : public Channel
     /**
      * @see Channel::~Channel
      */
-    virtual ~IOChannel();
+    ~IOChannel() override;
     // PASSIVE METHODS.
     // IOComponent does not perform IO autonomously.
     // Rather, it does whatever Cpu instructs it to do,
@@ -29,11 +29,11 @@ class IOChannel : public Channel
     /**
      * @see Channel::Write
      */
-    virtual void Write(word address, byte value) const;
+    void Write(word address, byte value) const override;
     /**
      * @see Channel::Read
      */
-    virtual byte Read(word address);
+    byte Read(word address) override;
     // When overriden by an IOChannel class, this acts as a
     // passive method, solely called by IOBus.
     // Reads IOComponent buffer.

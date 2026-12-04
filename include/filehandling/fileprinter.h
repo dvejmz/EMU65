@@ -9,7 +9,7 @@ class FilePrinter
 public:
     FilePrinter(byte *buffer, int numChars);
     ~FilePrinter();
-    void Print(const std::string filePath = DEFAULT_PRINTING_PATH) const;
+    void Print(const std::string &filePath = DEFAULT_PRINTING_PATH) const;
 private:
     static const std::string DEFAULT_PRINTING_PATH;
     std::string m_filePath;

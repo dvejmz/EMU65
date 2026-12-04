@@ -4,13 +4,13 @@
 #include <memory>
 #include <QObject>
 #include <QThread>
-#include "../include/ui/aim65proxy.h"
+#include "aim65proxy.h"
 
 class Aim65Controller : public QObject
 {
     Q_OBJECT
 public:
-    Aim65Controller(Aim65Proxy *aim65, QObject *parent = 0);
+    explicit Aim65Controller(Aim65Proxy *aim65, QObject *parent = nullptr);
 public slots:
     void Start();
 signals:

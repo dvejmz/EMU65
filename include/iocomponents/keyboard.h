@@ -10,7 +10,7 @@ class Keyboard : public IOComponentIRQ
   Keyboard(const byte *registers, const word minAddress, const word maxAddress);
   Keyboard(const word minAddress, const word maxAddress);
   void onKeyPressed(char ch);
-  void UpdateDebugStatus(word address);
+  void UpdateDebugStatus(word address) override;
  private:
     // Keyboard address bounds: 0xA480-0xA497.
     const word MIN_KEYBOARD_ADDR = 0xA480;
