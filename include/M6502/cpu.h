@@ -8,6 +8,7 @@
 #ifndef CPU_H
 #define CPU_H
 
+#include <atomic>
 #include <memory>
 #include "../globals.h"
 #include "../iocomponents/cpuchannel.h"
@@ -114,7 +115,7 @@ class Cpu
 
   ~Cpu();
 
-  bool m_halt;
+  std::atomic<bool> m_halt;
 };
 
 #endif /* CPU_H */

@@ -10,7 +10,7 @@ FilePrinter::~FilePrinter()
 {
 }
 
-void FilePrinter::Print(const std::string filePath) const
+void FilePrinter::Print(const std::string &filePath) const
 {
     std::ofstream fout(filePath, std::ios_base::out | std::ios_base::app);
     if (fout.is_open())

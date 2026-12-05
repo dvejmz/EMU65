@@ -2,6 +2,7 @@
 #define AIMINSPECTOR_H
 
 #include <QObject>
+#include <qqml.h>
 #include <QString>
 #include "../globals.h"
 #include <time.h>
@@ -13,6 +14,9 @@
 class AimInspector : public QObject
 {
     Q_OBJECT
+    QML_SINGLETON
+    QML_ELEMENT
+    QML_UNCREATABLE("Created by C++")
     Q_PROPERTY (QString cpuStatus
                 READ GetCpuStatus
                 WRITE SetCpuStatus

@@ -1,10 +1,11 @@
-# Add more folders to ship with the application, here
-folder_01.source = qml/EMU65
-folder_01.target = qml
-DEPLOYMENTFOLDERS = folder_01
+QT += qml quick
 
-CONFIG += c++14
+CONFIG += c++17 qmltypes
+DEFINES += EXEC6502
 #DEFINES += EMU65_DEBUG
+
+QML_IMPORT_NAME = EMU65
+QML_IMPORT_MAJOR_VERSION = 1
 
 # Additional import path used to resolve QML modules in Creator's code model
 QML_IMPORT_PATH =
@@ -30,7 +31,6 @@ SOURCES += src/main.cpp \
     src/iocomponents/keyboard.cpp \
     src/iocomponents/printer.cpp \
     src/iocomponents/audiotape.cpp \
-    src/iocomponents/unmappedmemoryexception.cpp \
     src/M6502/cpu.cpp \
     src/M6502/M6502.cpp \
     src/ui/uiproxy.cpp \
@@ -45,9 +45,6 @@ SOURCES += src/main.cpp \
 # Installation path
 # target.path =
 
-# Please do not modify the following two lines. Required for deployment.
-include(qtquick2applicationviewer/qtquick2applicationviewer.pri)
-qtcAddDeployment()
 
 HEADERS += include/aim65.h \
     include/globals.h \
@@ -62,7 +59,6 @@ HEADERS += include/aim65.h \
     include/iocomponents/keyboard.h \
     include/iocomponents/printer.h \
     include/iocomponents/audiotape.h \
-    include/iocomponents/unmappedmemoryexception.h \
     include/M6502/cpu.h \
     include/M6502/M6502.h \
     include/ui/uiproxy.h \
@@ -74,7 +70,12 @@ HEADERS += include/aim65.h \
     include/filehandling/imageloader.h \
     include/filehandling/fileprinter.h \
 
+INCLUDEPATH += include/ui include/debug
+
 TARGET = EMU65
 
+RESOURCES += qml/emu65-qml.qrc
+
 OTHER_FILES += \
-    EMU65/qml/EMU65/main.qml
+    qml/EMU65/Main.qml \
+    qml/EMU65/DebugWindow.qml

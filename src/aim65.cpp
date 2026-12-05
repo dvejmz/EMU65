@@ -27,6 +27,8 @@ Aim65::Aim65()
 
 Aim65::~Aim65()
 {
+    delete m_keyboardProxy;
+    delete m_ledProxy;
 }
 
 Aim65* Aim65::GetInstance()
@@ -156,13 +158,13 @@ void Aim65::InitialiseKeyboard()
     IOChannel *keyboardChannel = new IOChannel(IOBus::GetInstance());
     keyboardChannel->BindComponent(keyboard);
     keyboard->BindChannel(keyboardChannel);
-    KeyboardProxy *keyboardProxy = new KeyboardProxy(keyboard);
+    m_keyboardProxy = new KeyboardProxy(keyboard);
 }
 
 void Aim65::InitialiseLedDisplay()
 {
-    LedDisplayProxy *proxy = new LedDisplayProxy(5, 4);
-    LedDisplay *ledDisplay = new LedDisplay(proxy);
+    m_ledProxy = new LedDisplayProxy(5, 4);
+    LedDisplay *ledDisplay = new LedDisplay(m_ledProxy);
     IOChannel *ledChannel = new IOChannel(IOBus::GetInstance());
     ledChannel->BindComponent(ledDisplay);
 }

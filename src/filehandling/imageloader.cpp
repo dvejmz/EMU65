@@ -41,7 +41,7 @@ void ImageLoader::ReadImageContents()
         if(m_imagestream.good())
         {
             m_imagestream.read(buffer.get(), imageSize);
-            for(int i = 0; i < imageSize; ++i)
+            for(unsigned long i = 0; i < imageSize; ++i)
             {
                 this->m_imageContents.get()[i] = static_cast<byte>(buffer.get()[i]);
             }

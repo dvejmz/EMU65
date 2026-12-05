@@ -32,9 +32,13 @@ byte Printer::GetRegisterValue(const word address)
 {
     if (address == PRDOT0_ADDR)
     {
-        // Intercept print subroutine call.
+        // Intercept the print subroutine call: flush the buffer here instead of
+        // executing the ROM routine.
         this->PrintBuffer();
-        // Return something to make the CPU think it's already done everything it needed to.
+        // The CPU reached this address by fetching the first opcode of PRDOT0.
+        // Return RTS (0x60) so the subroutine returns immediately, the work
+        // having already been done above.
+        return 0x60;
     }
     else
     {
@@ -42,7 +46,7 @@ byte Printer::GetRegisterValue(const word address)
     }
 }
 
-void Printer::UpdateDebugStatus(word address)
+void Printer::UpdateDebugStatus([[maybe_unused]] word address)
 {
 
 }
@@ -50,19 +54,15 @@ void Printer::UpdateDebugStatus(word address)
 void Printer::PrintBuffer() const
 {
     const int bufferSize = 20;
-    int numSetCharacters = 0;
     byte bufferContents[bufferSize];
     for (word i = 0; i < bufferSize; ++i)
     {
-        if (bufferContents[i] > 0)
-        {
-            bufferContents[i] = IOBus::GetInstance()->Read(IBUFM_ADDR+i);
-            ++numSetCharacters;
-        }
+        bufferContents[i] = IOBus::GetInstance()->Read(IBUFM_ADDR + i);
     }
 
-    // Print buffer contents to file.
-    FilePrinter fPrinter(bufferContents, numSetCharacters);
+    // FilePrinter walks [0, count) and skips NUL bytes, so the whole buffer
+    // length is the correct count: empty slots are simply not emitted.
+    FilePrinter fPrinter(bufferContents, bufferSize);
     // Print path argument initialised to default path if no other path provided.
     fPrinter.Print();
 }

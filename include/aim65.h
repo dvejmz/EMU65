@@ -56,6 +56,9 @@ public:
 private:
     static Aim65* pInstance;
     Aim65Panel m_panel;
+    // Proxies created during initialisation; owned here, accessed via UiProxyCollection.
+    KeyboardProxy*    m_keyboardProxy = nullptr;
+    LedDisplayProxy*  m_ledProxy      = nullptr;
     DISALLOW_COPY_AND_ASSIGN(Aim65);
 };
 

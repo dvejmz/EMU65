@@ -51,7 +51,7 @@ bool Keyboard::IsValidChar(char ch) const
   return ch >= 32 && ch <= 94;
 }
 
-void Keyboard::UpdateDebugStatus(word address)
+void Keyboard::UpdateDebugStatus([[maybe_unused]] word address)
 {
 
 }
