@@ -12,6 +12,10 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
 
+    // Needed by the QML Settings type to locate its persistent store.
+    app.setOrganizationName("EMU65");
+    app.setApplicationName("EMU65");
+
     // Create AimInspector in the GUI thread before the CPU thread starts.
     // If the first call happened from the worker thread, QML would refuse to
     // connect to its signals ("Illegal attempt to connect … different thread").
@@ -44,8 +48,9 @@ int main(int argc, char *argv[])
     engine.setExternalSingletonInstance("EMU65", "Aim65",        proxyCollection->GetAim65Proxy());
     engine.setExternalSingletonInstance("EMU65", "Keyboard",     keyboardProxy);
     engine.setExternalSingletonInstance("EMU65", "LedDisplay",   proxyCollection->GetLedDisplayProxy());
+    // Only the main window is loaded here. The debugger window is instantiated
+    // inside Main.qml and shown on request from its Window > Debugger menu.
     engine.loadFromModule("EMU65", "Main");
-    engine.loadFromModule("EMU65", "DebugWindow");
 
     int ret = app.exec();
 

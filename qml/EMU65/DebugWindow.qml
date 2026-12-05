@@ -4,7 +4,9 @@ import QtQuick.Window
 import EMU65
 
 ApplicationWindow {
-    visible: true
+    // Opened on request from the main window's Window > Debugger menu, not
+    // automatically. The owning instance in Main.qml drives visibility.
+    visible: false
     width: 640
     height: 640
     title: "EMU65 Debugger"

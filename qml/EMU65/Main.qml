@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Window
+import QtCore
 import EMU65
 
 ApplicationWindow {
@@ -25,6 +26,16 @@ ApplicationWindow {
             MenuItem {
                 text: qsTr("Exit")
                 onTriggered: Qt.quit()
+            }
+        }
+        Menu {
+            title: qsTr("Window")
+            MenuItem {
+                id: debuggerMenuItem
+                text: qsTr("Debugger")
+                checkable: true
+                checked: debuggerWindow.visible
+                onToggled: debuggerWindow.visible = checked
             }
         }
         Menu {
@@ -220,6 +231,28 @@ ApplicationWindow {
             if (event.text.length > 0)
                 Keyboard.pressedKey = event.text
             event.accepted = true
+        }
+    }
+
+    // The debugger is a separate window owned by the main window. It opens only
+    // on request from the Window > Debugger menu item, never automatically.
+    DebugWindow {
+        id: debuggerWindow
+        visible: false
+    }
+
+    // Persist whether the debugger window is open across runs. Requires
+    // organizationName/applicationName set in main().
+    Settings {
+        property alias debuggerVisible: debuggerWindow.visible
+    }
+
+    // Keep the menu check state in sync when the debugger window is closed from
+    // its own title bar, which imperatively breaks the declarative checked binding.
+    Connections {
+        target: debuggerWindow
+        function onVisibleChanged() {
+            debuggerMenuItem.checked = debuggerWindow.visible
         }
     }
 }
